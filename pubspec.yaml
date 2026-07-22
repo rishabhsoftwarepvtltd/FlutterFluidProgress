@@ -7,7 +7,7 @@ issue_tracker: https://github.com/rishabhsoftwarepvtltd/FlutterFluidProgress/iss
 license: LicenseRef-Rishabh-Software-Non-Commercial-1.0
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.10.0 <4.0.0'
 
 platforms:
   android:
@@ -36,6 +36,6 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  mocktail: ^1.0.4
+  mocktail: ^1.0.5
 
 flutter:
