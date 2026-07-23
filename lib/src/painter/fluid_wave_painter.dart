@@ -71,9 +71,10 @@ class FluidWavePainter extends CustomPainter {
       (fillColor != null) || (fillGradient != null),
       "Both fill-color and fill-gradient shall not be null",
     );
-    _position = Tween(begin: 0.0, end: 1.0)
-        .chain(CurveTween(curve: Curves.linear))
-        .animate(controller);
+    _position = Tween(
+      begin: 0.0,
+      end: 1.0,
+    ).chain(CurveTween(curve: Curves.linear)).animate(controller);
   }
 
   void prepareWave({
@@ -125,10 +126,12 @@ class FluidWavePainter extends CustomPainter {
     Paint paint = Paint()..style = PaintingStyle.fill;
 
     if (fillGradient != null) {
-      paint.shader = fillGradient!.createShader(Rect.fromPoints(
-        size.topLeft(Offset.zero),
-        size.bottomRight(Offset.zero),
-      ));
+      paint.shader = fillGradient!.createShader(
+        Rect.fromPoints(
+          size.topLeft(Offset.zero),
+          size.bottomRight(Offset.zero),
+        ),
+      );
     } else {
       paint.color = fillColor!;
     }
@@ -151,9 +154,7 @@ class FluidWavePainter extends CustomPainter {
       ..close();
 
     // Animate sideways one wave length, so it repeats cleanly.
-    Path shiftedPath = path.shift(
-      Offset(-(_position.value) * waveWidth, 0),
-    );
+    Path shiftedPath = path.shift(Offset(-(_position.value) * waveWidth, 0));
 
     // drawing the whole path on the canvas to feel like animation
     canvas.drawPath(shiftedPath, paint);

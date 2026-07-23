@@ -17,9 +17,7 @@ part 'widgets/animated_fluid_progress_view.dart';
 const double _kDefaultBorderRadius = 8.0;
 
 /// Height animation duration
-const Duration _kFillingViewAnimationDuration = Duration(
-  milliseconds: 2000,
-);
+const Duration _kFillingViewAnimationDuration = Duration(milliseconds: 2000);
 
 /// A typedef representing a builder function for animating a child widget's height.
 ///
@@ -57,10 +55,8 @@ const Duration _kFillingViewAnimationDuration = Duration(
 /// )
 /// ```
 ///
-typedef HeightAnimatedChildBuilder = Widget Function(
-  BuildContext context,
-  double value,
-);
+typedef HeightAnimatedChildBuilder =
+    Widget Function(BuildContext context, double value);
 
 /// A custom fluid progress indicator widget with animated wave effects.
 ///
@@ -245,14 +241,14 @@ class FluidProgressIndicator extends StatefulWidget {
     this.heightAnimationDuration = _kFillingViewAnimationDuration,
     this.noOfWaves = 1,
     this.waveAmplitude = 8.0,
-  })  : assert(
-          progress <= maxProgress,
-          "Progress can't be more than max progress",
-        ),
-        assert(
-          (fillColor != null) || (fillGradient != null),
-          "Both fill-color and fill-gradient shall not be null",
-        );
+  }) : assert(
+         progress <= maxProgress,
+         "Progress can't be more than max progress",
+       ),
+       assert(
+         (fillColor != null) || (fillGradient != null),
+         "Both fill-color and fill-gradient shall not be null",
+       );
 
   @override
   State<FluidProgressIndicator> createState() => _FluidProgressIndicatorState();
@@ -261,9 +257,7 @@ class FluidProgressIndicator extends StatefulWidget {
 class _FluidProgressIndicatorState extends State<FluidProgressIndicator>
     with TickerProviderStateMixin {
   // Fluid animation duration in milliseconds
-  final Duration _kFluidAnimationDuration = const Duration(
-    milliseconds: 4000,
-  );
+  final Duration _kFluidAnimationDuration = const Duration(milliseconds: 4000);
 
   // Animation controller to handle fluidity of the progress indicator
   late AnimationController _fluidAnimationController;

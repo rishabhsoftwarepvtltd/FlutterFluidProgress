@@ -29,9 +29,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Fluid progress demo"),
-      ),
+      appBar: AppBar(title: const Text("Fluid progress demo")),
       body: SafeArea(
         child: Column(
           children: <Widget>[
@@ -61,25 +59,18 @@ class _MyHomePageState extends State<MyHomePage> {
                       animationChildBuilder: (context, value) {
                         return Text(
                           "${(value * 67).toInt().toString()} %",
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineSmall
-                              ?.copyWith(
-                                color: Colors.white,
-                              ),
+                          style: Theme.of(context).textTheme.headlineSmall
+                              ?.copyWith(color: Colors.white),
                         );
                       },
                       backgroundConfig: const IndicatorBackgroundConfig(
                         gradient: LinearGradient(
-                          colors: [
-                            Colors.lightBlueAccent,
-                            Colors.blueAccent,
-                          ],
+                          colors: [Colors.lightBlueAccent, Colors.blueAccent],
                         ),
                       ),
-                      fillColor: Theme.of(context).colorScheme.error.withValues(
-                            alpha: 0.69,
-                          ),
+                      fillColor: Theme.of(
+                        context,
+                      ).colorScheme.error.withValues(alpha: 0.69),
                     ),
                   ),
                   const SizedBox(width: 16.0),
@@ -111,13 +102,9 @@ class _MyHomePageState extends State<MyHomePage> {
                             ),
                             Text(
                               "${(value * 100).toInt().toString()} %",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
-                                  ?.copyWith(
-                                    color: Colors.red,
-                                  ),
-                            )
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(color: Colors.red),
+                            ),
                           ],
                         );
                       },
@@ -132,26 +119,17 @@ class _MyHomePageState extends State<MyHomePage> {
                     child: FluidProgressIndicator(
                       maxProgress: 100,
                       progress: 80,
-                      heightAnimationDuration: const Duration(
-                        seconds: 5,
-                      ),
+                      heightAnimationDuration: const Duration(seconds: 5),
                       animationChildBuilder: (context, value) {
                         const totalProgress = 100;
                         return Text(
                           "${(value * 80).toInt().toString()} / $totalProgress",
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineSmall
-                              ?.copyWith(
-                                color: Colors.white,
-                              ),
+                          style: Theme.of(context).textTheme.headlineSmall
+                              ?.copyWith(color: Colors.white),
                         );
                       },
                       fillGradient: const LinearGradient(
-                        colors: [
-                          Colors.teal,
-                          Colors.tealAccent,
-                        ],
+                        colors: [Colors.teal, Colors.tealAccent],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
