@@ -109,7 +109,7 @@ flutter pub add fluid_progress_indicator
 Or add it manually to your `pubspec.yaml`:
 ```yaml
 dependencies:
-  fluid_progress_indicator: ^1.0.0
+  fluid_progress_indicator: ^1.0.1
 ```
 
 Then run:

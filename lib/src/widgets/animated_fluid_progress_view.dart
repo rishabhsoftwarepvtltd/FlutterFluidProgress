@@ -76,14 +76,14 @@ class _AnimatedFluidProgressView extends StatelessWidget {
     this.waveAmplitude = 4.0,
     this.fillColor,
     this.fillGradient,
-  })  : assert(
-          (fillColor != null) || (fillGradient != null),
-          "Both fill-color and fill-gradient shall not be null",
-        ),
-        assert(
-          (progress >= 0 && progress <= 1),
-          "Progress shall be between 0 & 1",
-        );
+  }) : assert(
+         (fillColor != null) || (fillGradient != null),
+         "Both fill-color and fill-gradient shall not be null",
+       ),
+       assert(
+         (progress >= 0 && progress <= 1),
+         "Progress shall be between 0 & 1",
+       );
 
   @override
   Widget build(BuildContext context) {
